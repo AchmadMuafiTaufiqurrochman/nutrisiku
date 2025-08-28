@@ -309,7 +309,7 @@
             @foreach($latestBlogs as $blog)
             <div class="col-md-4">
                 <div class="card h-100">
-                    <img src="{{ $blog->featured_image ?? 'https://via.placeholder.com/300x200/f8f9fa/6c757d?text=Blog+Image' }}"
+                    <img src="{{ $blog->featured_image ? asset('storage/' . $blog->featured_image) : asset('storage/images/blog-placeholder.svg') }}"
                          class="card-img-top" alt="{{ $blog->title }}" style="height: 200px; object-fit: cover;">
                     <div class="card-body d-flex flex-column">
                         <h6 class="card-title">{{ Str::limit($blog->title, 60) }}</h6>

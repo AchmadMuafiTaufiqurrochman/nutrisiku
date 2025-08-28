@@ -66,30 +66,30 @@
         .btn-primary:hover {
             background: linear-gradient(45deg, #5a6fd8, #6a4190);
         }
-        
+
         /* Footer Styles */
         footer {
             background-color: #1a1a1a !important;
         }
-        
+
         footer a.text-light:hover {
             color: #ffffff !important;
             text-decoration: underline !important;
             transition: all 0.3s ease;
         }
-        
+
         footer .social-link {
             transition: color 0.3s ease, transform 0.3s ease;
             padding: 8px;
             border-radius: 50%;
         }
-        
+
         footer .social-link:hover {
             color: #667eea !important;
             transform: scale(1.1);
             background-color: rgba(102, 126, 234, 0.1);
         }
-        
+
         footer .border-light {
             border-color: #444 !important;
         }

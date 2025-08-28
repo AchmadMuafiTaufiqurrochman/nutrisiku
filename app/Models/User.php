@@ -80,4 +80,12 @@ class User extends Authenticatable
     {
         return $this->hasOne(Leaderboard::class);
     }
+
+    /**
+     * Check if user is admin
+     */
+    public function isAdmin()
+    {
+        return $this->role === 'admin';
+    }
 }

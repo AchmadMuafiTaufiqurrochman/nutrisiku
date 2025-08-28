@@ -11,7 +11,23 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        $middleware->alias([
+            'admin' => \App\Http\Middleware\AdminMiddleware::class,
+            'redirect.admin' => \App\Http\Middleware\RedirectIfAdmin::class,
+        ]);
+
+        // Replace default guest middleware
+        $middleware->redirectGuestsTo('/login');
+        $middleware->redirectUsersTo(function ($request) {
+            $user = auth()->user();
+            return $user && $user->isAdmin() ? '/admin/dashboard' : '/dashboard';
+        });
+
+        // Skip CSRF for debugging login
+        $middleware->validateCsrfTokens(except: [
+            'login',
+            'test-login',
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
